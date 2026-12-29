@@ -1,0 +1,6 @@
+{
+  "name": "دفتر من — شکرگزاری، عادت‌ها و زبان",
+  "description": "همراه روزانه فارسی برای ثبت شکرگزاری، مدیریت تسک‌های روزانه و یادگیری روزانه ۵ کلمه انگلیسی با فلش‌کارت پشت و رو.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

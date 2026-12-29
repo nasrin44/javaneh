@@ -1,0 +1,620 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="garden"] {
+  --bg-canvas: #f4f7f3;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #ecf2eb;
+  --bg-surface-hover: #e3ece2;
+  --border-subtle: rgba(19, 38, 34, 0.09);
+  --border-strong: rgba(19, 38, 34, 0.16);
+  --text-primary: #132622;
+  --text-secondary: #435b55;
+  --text-muted: #647b74;
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #0d625b;
+  --accent-primary-soft: #e0f2ef;
+  --accent-primary-ink: #ffffff;
+  --accent-warm: #c7770d;
+  --accent-warm-soft: #fdf2dc;
+  --accent-warm-ink: #7c4704;
+  --accent-rose: #be3b57;
+  --accent-rose-soft: #fcebf0;
+  --accent-rose-ink: #89213a;
+  --shadow-card: 0 1px 2px rgba(19, 38, 34, 0.04), 0 8px 24px -16px rgba(19, 38, 34, 0.14);
+  --shadow-lift: 0 12px 32px -12px rgba(15, 118, 110, 0.22);
+}
+
+[data-theme="ocean"] {
+  --bg-canvas: #f2f6fa;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #e8eff6;
+  --bg-surface-hover: #dde7f1;
+  --border-subtle: rgba(18, 35, 58, 0.09);
+  --border-strong: rgba(18, 35, 58, 0.16);
+  --text-primary: #12233a;
+  --text-secondary: #3f5570;
+  --text-muted: #617791;
+  --accent-primary: #0369a1;
+  --accent-primary-hover: #075985;
+  --accent-primary-soft: #e0f2fe;
+  --accent-primary-ink: #ffffff;
+  --accent-warm: #b4690e;
+  --accent-warm-soft: #fef3dc;
+  --accent-warm-ink: #7a4204;
+  --accent-rose: #0f766e;
+  --accent-rose-soft: #e0f5f2;
+  --accent-rose-ink: #0a524c;
+  --shadow-card: 0 1px 2px rgba(18, 35, 58, 0.04), 0 8px 24px -16px rgba(18, 35, 58, 0.14);
+  --shadow-lift: 0 12px 32px -12px rgba(3, 105, 161, 0.22);
+}
+
+.dark,
+[data-theme="night"] {
+  --bg-canvas: #0f1a18;
+  --bg-surface: #162623;
+  --bg-surface-soft: #1d312d;
+  --bg-surface-hover: #243c37;
+  --border-subtle: rgba(236, 244, 242, 0.09);
+  --border-strong: rgba(236, 244, 242, 0.18);
+  --text-primary: #eef6f4;
+  --text-secondary: #b2c7c2;
+  --text-muted: #849e97;
+  --accent-primary: #2dd4bf;
+  --accent-primary-hover: #5eead4;
+  --accent-primary-soft: rgba(45, 212, 191, 0.14);
+  --accent-primary-ink: #0b1c19;
+  --accent-warm: #fbbf24;
+  --accent-warm-soft: rgba(251, 191, 36, 0.14);
+  --accent-warm-ink: #fde68a;
+  --accent-rose: #fb7185;
+  --accent-rose-soft: rgba(251, 113, 133, 0.14);
+  --accent-rose-ink: #fecdd3;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-en-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-en-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-soft {
+  background-color: var(--bg-surface-soft);
+}
+
+.text-ink {
+  color: var(--text-primary);
+}
+
+.text-ink-secondary {
+  color: var(--text-secondary);
+}
+
+.text-ink-muted {
+  color: var(--text-muted);
+}
+
+.border-hairline {
+  border-color: var(--border-subtle);
+}
+
+/* 3D Flip Card Mechanics (compositor-only transform) */
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Gentle entrance animation */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Seasonal Sleep / Screensaver Animations */
+@keyframes sleepFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes treeSway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.8deg); }
+}
+@keyframes charBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes charStretch {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-3px); }
+}
+@keyframes armWave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-22deg); }
+}
+@keyframes steamRise {
+  0% { opacity: 0; transform: translateY(0) scale(0.9); }
+  45% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-18px) scale(1.25); }
+}
+@keyframes floatNote {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+  35% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(14px, -32px) scale(1.1); }
+}
+@keyframes waterDrop {
+  0% { opacity: 0.9; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(18px); }
+}
+@keyframes puddleRipple {
+  0% { opacity: 0.55; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes frostGrow {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 0.92; transform: scale(1); }
+}
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(24px); }
+}
+
+.animate-sleep-in {
+  animation: sleepFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-tree-sway {
+  transform-origin: bottom center;
+  animation: treeSway 6.5s ease-in-out infinite;
+}
+.animate-char-bob {
+  animation: charBob 2.6s ease-in-out infinite;
+}
+.animate-char-stretch {
+  transform-origin: center bottom;
+  animation: charStretch 3.2s ease-in-out infinite;
+}
+.animate-arm-wave {
+  transform-origin: top center;
+  animation: armWave 1.8s ease-in-out infinite;
+}
+.animate-steam {
+  animation: steamRise 2.4s ease-out infinite;
+}
+.animate-float-note {
+  animation: floatNote 2.8s ease-out infinite;
+}
+.animate-water-drop {
+  animation: waterDrop 1.2s ease-in infinite;
+}
+.animate-ripple {
+  transform-origin: center;
+  animation: puddleRipple 2.4s ease-out infinite;
+}
+.animate-frost-grow {
+  animation: frostGrow 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-cloud-drift {
+  animation: cloudDrift 16s ease-in-out infinite;
+}
+
+@keyframes charBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+@keyframes charPatrol {
+  0%, 100% { transform: translateX(-22px); }
+  50% { transform: translateX(22px); }
+}
+@keyframes charPatrolWide {
+  0%, 100% { transform: translateX(34px); }
+  50% { transform: translateX(-34px); }
+}
+@keyframes legSwingA {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes legSwingB {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+@keyframes joyHop {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-28px) scale(0.95, 1.07); }
+  55% { transform: translateY(-6px) scale(1.06, 0.94); }
+  78% { transform: translateY(-14px) scale(0.98, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes bubblePop {
+  0% { opacity: 0; transform: translate(0, 6px) scale(0.75); }
+  20% { opacity: 1; transform: translate(0, -6px) scale(1.04); }
+  80% { opacity: 1; transform: translate(0, -10px) scale(1); }
+  100% { opacity: 0; transform: translate(0, -18px) scale(0.9); }
+}
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+}
+@keyframes giftOpen {
+  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes giftPulse {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+.animate-gift-open {
+  animation: giftOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-gift-bob {
+  transform-origin: center;
+  animation: giftPulse 2.6s ease-in-out infinite;
+}
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -24px) scale(1.12); }
+}
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate(0, 0) scale(1.06); }
+  50% { transform: translate(-36px, 20px) scale(0.96); }
+}
+@keyframes softGlow {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 0.85; transform: scale(1.1); }
+}
+.animate-aurora-a {
+  animation: auroraDriftA 14s ease-in-out infinite;
+}
+.animate-aurora-b {
+  animation: auroraDriftB 18s ease-in-out infinite;
+}
+.animate-soft-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: softGlow 3.2s ease-in-out infinite;
+}
+
+/* Word spill straight onto the sky and settle neatly */
+@keyframes wordSpill {
+  0% {
+    opacity: 0;
+    transform: translate(var(--spill-x, 0px), var(--spill-y, 180px)) rotate(var(--spill-r, -28deg)) scale(0.55);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(calc(var(--spill-x, 0px) * 0.22), -24px) rotate(calc(var(--spill-r, 12deg) * -0.4)) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+}
+@keyframes treeShake {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(-5.5deg); }
+  38% { transform: rotate(5deg); }
+  58% { transform: rotate(-3.5deg); }
+  78% { transform: rotate(2deg); }
+}
+@keyframes huskyGlide {
+  0%, 100% { transform: translateX(-28px); }
+  50% { transform: translateX(34px); }
+}
+@keyframes kiteFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  50% { transform: translate(18px, -16px) rotate(7deg); }
+}
+@keyframes ballBounce {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(58px, -46px); }
+}
+@keyframes fruitDrop {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  75% { opacity: 1; transform: translateY(58px) scale(0.95); }
+  100% { opacity: 0; transform: translateY(68px) scale(0.7); }
+}
+@keyframes burstUp {
+  0% { opacity: 1; transform: translateY(0) scale(0.7); }
+  50% { opacity: 1; transform: translateY(-24px) scale(1.12); }
+  100% { opacity: 0; transform: translateY(-38px) scale(0.9); }
+}
+
+.animate-word-spill {
+  display: inline-block;
+  animation: wordSpill 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-tree-shake {
+  transform-origin: bottom center;
+  animation: treeShake 0.6s ease-in-out both;
+}
+.animate-husky-glide {
+  animation: huskyGlide 5.2s ease-in-out infinite;
+}
+.animate-kite-float {
+  animation: kiteFloat 4.2s ease-in-out infinite;
+}
+.animate-ball-bounce {
+  animation: ballBounce 2.1s ease-in-out infinite;
+}
+.animate-fruit-drop {
+  animation: fruitDrop 0.9s cubic-bezier(0.32, 0, 0.67, 0) both;
+}
+.animate-burst-up {
+  animation: burstUp 1.3s ease-out both;
+}
+
+@keyframes catTailWag {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(18deg); }
+}
+
+.animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: charBlink 4.2s ease-in-out infinite;
+}
+.animate-patrol {
+  animation: charPatrol 7s ease-in-out infinite;
+}
+.animate-patrol-wide {
+  animation: charPatrolWide 8.5s ease-in-out infinite;
+}
+.animate-leg-a {
+  transform-origin: 0 28px;
+  animation: legSwingA 0.7s ease-in-out infinite;
+}
+.animate-leg-b {
+  transform-origin: 0 28px;
+  animation: legSwingB 0.7s ease-in-out infinite;
+}
+.animate-joy-hop {
+  transform-origin: center bottom;
+  animation: joyHop 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-bubble-pop {
+  animation: bubblePop 1.65s ease-out both;
+}
+.animate-orb-float {
+  animation: orbFloat 3.6s ease-in-out infinite;
+}
+.animate-cat-tail {
+  transform-origin: 12px 2px;
+  animation: catTailWag 2.2s ease-in-out infinite;
+}
+
+@keyframes penguinWaddle {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-3px); }
+}
+@keyframes snowballThrow {
+  0% { opacity: 0; transform: translate(-60px, 0) scale(0.75); }
+  12% { opacity: 1; }
+  50% { opacity: 1; transform: translate(0, -48px) scale(1); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(60px, 0) scale(0.8); }
+}
+@keyframes fishJump {
+  0%, 62%, 100% { opacity: 0; transform: translateY(10px) rotate(-35deg) scale(0.85); }
+  74% { opacity: 1; transform: translateY(-28px) rotate(10deg) scale(1); }
+  88% { opacity: 0; transform: translateY(6px) rotate(55deg) scale(0.85); }
+}
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) rotate(-2deg); }
+  50% { transform: scaleY(1.18) rotate(3deg); }
+}
+@keyframes butterflyFlutter {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  25% { transform: translate(12px, -12px) rotate(6deg); }
+  50% { transform: translate(22px, 2px) rotate(-6deg); }
+  75% { transform: translate(8px, -10px) rotate(4deg); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes auroraRibbon {
+  0%, 100% { opacity: 0.38; transform: translateX(-18px) skewX(-6deg); }
+  50% { opacity: 0.72; transform: translateX(22px) skewX(6deg); }
+}
+@keyframes boatRock {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-3px) rotate(2.5deg); }
+}
+@keyframes speechAppear {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.88); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes shootingStar {
+  0%, 82%, 100% { opacity: 0; transform: translate(0, 0); }
+  86% { opacity: 1; transform: translate(0, 0); }
+  94% { opacity: 0; transform: translate(-180px, 75px); }
+}
+
+.animate-penguin-waddle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: penguinWaddle 1.2s ease-in-out infinite;
+}
+.animate-snowball-throw {
+  animation: snowballThrow 1.8s ease-in-out infinite;
+}
+.animate-fish-jump {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fishJump 4.4s ease-in-out infinite;
+}
+.animate-flame-flicker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 0.65s ease-in-out infinite;
+}
+.animate-butterfly {
+  animation: butterflyFlutter 4.5s ease-in-out infinite;
+}
+.animate-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starTwinkle 3.2s ease-in-out infinite;
+}
+.animate-aurora-ribbon {
+  animation: auroraRibbon 9s ease-in-out infinite;
+}
+.animate-boat-rock {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: boatRock 3s ease-in-out infinite;
+}
+.animate-speech-appear {
+  animation: speechAppear 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-shooting-star {
+  animation: shootingStar 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: none;
+  }
+  .animate-fade-rise,
+  .animate-sleep-in,
+  .animate-tree-sway,
+  .animate-char-bob,
+  .animate-char-stretch,
+  .animate-arm-wave,
+  .animate-steam,
+  .animate-float-note,
+  .animate-water-drop,
+  .animate-ripple,
+  .animate-frost-grow,
+  .animate-cloud-drift,
+  .animate-blink,
+  .animate-patrol,
+  .animate-patrol-wide,
+  .animate-leg-a,
+  .animate-leg-b,
+  .animate-joy-hop,
+  .animate-bubble-pop,
+  .animate-orb-float,
+  .animate-cat-tail,
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-soft-glow,
+  .animate-gift-bob,
+  .animate-word-spill,
+  .animate-tree-shake,
+  .animate-husky-glide,
+  .animate-kite-float,
+  .animate-ball-bounce,
+  .animate-fruit-drop,
+  .animate-burst-up,
+  .animate-penguin-waddle,
+  .animate-snowball-throw,
+  .animate-fish-jump,
+  .animate-flame-flicker,
+  .animate-butterfly,
+  .animate-star-twinkle,
+  .animate-aurora-ribbon,
+  .animate-boat-rock,
+  .animate-speech-appear,
+  .animate-shooting-star {
+    animation: none;
+  }
+}
+
+/* Safe area padding for mobile bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Quiet scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
